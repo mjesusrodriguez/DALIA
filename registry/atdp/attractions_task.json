@@ -1,0 +1,74 @@
+{
+  "tasks": [
+    {
+      "task_id": "attractions.book_museum_visit",
+      "intent": "buymuseumtickets",
+      "domain": "attractions",
+      "inputs": [
+        "name",
+        "date",
+        "number_of_tickets"
+      ],
+      "outputs": [
+        "attraction_booking_confirmation"
+      ],
+      "preconditions": [
+        "activity_date_known",
+        "museum_visit_preferences_known"
+      ],
+      "postconditions": [
+        "museum_booking_created"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "attractions.book_museum_tickets"
+      ]
+    },
+    {
+      "task_id": "attractions.book_free_tour",
+      "intent": "bookfreetour",
+      "domain": "attractions",
+      "inputs": [
+        "name",
+        "date"
+      ],
+      "outputs": [
+        "attraction_booking_confirmation"
+      ],
+      "preconditions": [
+        "activity_date_known",
+        "tour_preferences_known"
+      ],
+      "postconditions": [
+        "free_tour_booking_created"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "attractions.book_free_tour"
+      ]
+    },
+    {
+      "task_id": "attractions.book_boat_tour",
+      "intent": "bookboattour",
+      "domain": "attractions",
+      "inputs": [
+        "name",
+        "date"
+      ],
+      "outputs": [
+        "attraction_booking_confirmation"
+      ],
+      "preconditions": [
+        "activity_date_known",
+        "tour_preferences_known"
+      ],
+      "postconditions": [
+        "boat_tour_booking_created"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "attractions.book_boat_tour"
+      ]
+    }
+  ]
+}

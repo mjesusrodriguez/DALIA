@@ -1,0 +1,91 @@
+{
+  "tasks": [
+    {
+      "task_id": "restaurants.restaurant_booking.standard",
+      "intent": "bookrestaurant",
+      "domain": "restaurants",
+      "inputs": [
+        "name",
+        "phone",
+        "date",
+        "time",
+        "diners",
+        "pricerange",
+        "food"
+      ],
+      "outputs": [
+        "booking_confirmation"
+      ],
+      "preconditions": [
+        "dining_datetime_known",
+        "restaurant_preferences_known"
+      ],
+      "postconditions": [
+        "restaurant_booking_created"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "restaurants.book_restaurant.5001",
+        "restaurants.book_restaurant.5002",
+        "restaurants.book_restaurant.5003"
+      ]
+    },
+    {
+      "task_id": "restaurants.restaurant_information",
+      "intent": "restaurantinformation",
+      "domain": "restaurants",
+      "inputs": [
+        "food",
+        "pricerange",
+        "location",
+        "rating",
+        "opening_hours"
+      ],
+      "outputs": [
+        "restaurant_information"
+      ],
+      "preconditions": [
+        "restaurant_preferences_known"
+      ],
+      "postconditions": [
+        "restaurant_options_available"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "restaurants.restaurant_information.5002"
+      ]
+    },
+    {
+      "task_id": "restaurants.order_food",
+      "intent": "orderfood",
+      "domain": "restaurants",
+      "inputs": [
+        "food_items",
+        "payment_method",
+        "customer_name",
+        "phone_number",
+        "special_instructions",
+        "delivery_address",
+        "pricerange",
+        "food"
+      ],
+      "outputs": [
+        "order_confirmation",
+        "order_id",
+        "order_details",
+        "total_price"
+      ],
+      "preconditions": [
+        "food_order_preferences_known",
+        "delivery_details_known"
+      ],
+      "postconditions": [
+        "food_order_created"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "restaurants.order_food.5001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "servers": [
+    {
+      "server_id": "attraction_mcp_5021_museum",
+      "domain": "attractions",
+      "base_url": "http://127.0.0.1:5021",
+      "tags": ["guided","museum","audioguide"],
+      "semantic_profile": {
+        "description": "Attraction provider focused on museum visits with support for guided tours and exhibit-specific preferences."
+      },
+      "capabilities": [
+        {
+          "capability_id": "attractions.book_museum_tickets",
+          "role": "task_execution",
+          "domain": "attractions",
+          "operation_id": "museumBooking",
+          "method": "GET",
+          "path": "/buymuseumtickets",
+          "inputs": ["name","date","number_of_tickets","exhibit_preference","special_access","price_range","guided_tour"],
+          "outputs": ["attraction_booking_confirmation"],
+          "preconditions": ["activity_date_known","attraction_preferences_known"],
+          "postconditions": ["museum_booking_created","activity_reserved"],
+          "semantic_profile": {
+            "description": "Museum ticket booking capability supporting exhibit selection, guided tours and accessibility requirements."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "attraction_mcp_5022_boat",
+      "domain": "attractions",
+      "base_url": "http://127.0.0.1:5022",
+      "tags": ["boat tour","audio guided","audio"],
+      "semantic_profile": {
+        "description": "Attraction provider offering boat tours with configurable options such as audio guidance, meals and departure scheduling."
+      },
+      "capabilities": [
+        {
+          "capability_id": "attractions.book_boat_tour",
+          "role": "task_execution",
+          "domain": "attractions",
+          "operation_id": "boatTourBooking",
+          "method": "GET",
+          "path": "/bookboattour",
+          "inputs": ["name","date","boat_type","meal_included","departure_time","pricerange","guided_tour"],
+          "outputs": ["attraction_booking_confirmation"],
+          "preconditions": ["activity_date_known","attraction_preferences_known"],
+          "postconditions": ["boat_tour_booking_created","activity_reserved"],
+          "semantic_profile": {
+            "description": "Boat tour booking capability supporting configuration of tour type, schedule and optional services such as meals."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "attraction_mcp_5023_free_tour",
+      "domain": "attractions",
+      "base_url": "http://127.0.0.1:5023",
+      "tags": ["free tour","walking","free"],
+      "semantic_profile": {
+        "description": "Attraction provider offering walking tours with flexible parameters such as group size, duration and meeting point."
+      },
+      "capabilities": [
+        {
+          "capability_id": "attractions.book_free_tour",
+          "role": "task_execution",
+          "domain": "attractions",
+          "operation_id": "freeTourBooking",
+          "method": "GET",
+          "path": "/bookfreetour",
+          "inputs": ["name","date","duration","group_size","meeting_point","pricerange","guided_tour"],
+          "outputs": ["attraction_booking_confirmation"],
+          "preconditions": ["activity_date_known","attraction_preferences_known"],
+          "postconditions": ["free_tour_booking_created","activity_reserved"],
+          "semantic_profile": {
+            "description": "Free tour booking capability supporting group configuration, duration and meeting logistics."
+          }
+        }
+      ]
+    }
+  ]
+}

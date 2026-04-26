@@ -1,0 +1,114 @@
+{
+  "servers": [
+    {
+      "server_id": "restaurant_mcp_5001",
+      "domain": "restaurants",
+      "base_url": "http://127.0.0.1:5001",
+      "tags": ["terrace", "vegetarian"],
+      "semantic_profile": {
+        "description": "Restaurant provider supporting reservations and food ordering with emphasis on vegetarian cuisine and outdoor seating."
+      },
+      "capabilities": [
+        {
+          "capability_id": "restaurants.book_restaurant.5001",
+          "role": "task_execution",
+          "domain": "restaurants",
+          "operation_id": "bookRestaurant",
+          "method": "GET",
+          "path": "/bookrestaurant",
+          "inputs": ["name","phone","date","time","diners","pricerange","food","location"],
+          "outputs": ["booking_confirmation"],
+          "preconditions": ["dining_datetime_known","dining_preferences_known"],
+          "postconditions": ["restaurant_booking_created","meal_plan_confirmed"],
+          "semantic_profile": {
+            "description": "Standard restaurant reservation capability with filtering by cuisine type, location and price range."
+          }
+        },
+        {
+          "capability_id": "restaurants.order_food.5001",
+          "role": "task_execution",
+          "domain": "restaurants",
+          "operation_id": "orderFood",
+          "method": "POST",
+          "path": "/orderfood",
+          "inputs": ["food_items","payment_method","customer_name","phone_number","special_instructions","delivery_address","pricerange","food"],
+          "outputs": ["order_confirmation","order_id","order_details","total_price"],
+          "preconditions": ["order_preferences_known","delivery_details_known"],
+          "postconditions": ["food_order_created","meal_delivery_arranged"],
+          "semantic_profile": {
+            "description": "Food ordering capability with delivery support and configurable order preferences."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "restaurant_mcp_5002",
+      "domain": "restaurants",
+      "base_url": "http://127.0.0.1:5002",
+      "tags": ["vegetarian","petfriendly","smokingzone"],
+      "semantic_profile": {
+        "description": "Restaurant provider supporting reservations with configurable preferences such as smoking areas and pet access."
+      },
+      "capabilities": [
+        {
+          "capability_id": "restaurants.book_restaurant.5002",
+          "role": "task_execution",
+          "domain": "restaurants",
+          "operation_id": "bookRestaurant",
+          "method": "GET",
+          "path": "/bookrestaurant",
+          "inputs": ["name","phone","smoking","date","time","diners","pricerange","location","food"],
+          "outputs": ["booking_confirmation"],
+          "preconditions": ["dining_datetime_known","dining_preferences_known"],
+          "postconditions": ["restaurant_booking_created","meal_plan_confirmed"],
+          "semantic_profile": {
+            "description": "Reservation capability including additional preferences such as smoking configuration and pet-friendly support."
+          }
+        },
+        {
+          "capability_id": "restaurants.restaurant_information.5002",
+          "role": "information_retrieval",
+          "domain": "restaurants",
+          "operation_id": "restaurantInformation",
+          "method": "GET",
+          "path": "/restaurantinformation",
+          "inputs": ["food","pricerange","location","rating","opening_hours"],
+          "outputs": ["restaurant_information"],
+          "preconditions": ["dining_preferences_known"],
+          "postconditions": ["restaurant_information_available","restaurant_options_available"],
+          "semantic_profile": {
+            "description": "Information retrieval capability for restaurants with filtering by cuisine, price, location and quality indicators."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "restaurant_mcp_5003",
+      "domain": "restaurants",
+      "base_url": "http://127.0.0.1:5003",
+      "tags": ["italian","italianfood"],
+      "semantic_profile": {
+        "description": "Restaurant provider focused on Italian cuisine with specialization in cuisine-specific offerings."
+      },
+      "capabilities": [
+        {
+          "capability_id": "restaurants.book_restaurant.5003",
+          "role": "task_execution",
+          "domain": "restaurants",
+          "operation_id": "restaurantBooking",
+          "method": "GET",
+          "path": "/bookrestaurant",
+          "inputs": ["name","phone","date","time","diners","pricerange","food"],
+          "outputs": ["booking_confirmation"],
+          "preconditions": ["dining_datetime_known","dining_preferences_known"],
+          "postconditions": ["restaurant_booking_created","meal_plan_confirmed"],
+          "semantic_profile": {
+            "description": "Reservation capability oriented to Italian cuisine restaurants with standard booking parameters."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "servers": [
+    {
+      "server_id": "hotel_mcp_5004_basic",
+      "domain": "hotels",
+      "base_url": "http://127.0.0.1:5004",
+      "tags": ["pool","swimmingpool"],
+      "semantic_profile": {
+        "description": "Hotel provider supporting basic booking operations with emphasis on standard amenities such as swimming pool."
+      },
+      "capabilities": [
+        {
+          "capability_id": "hotels.book_hotel_room.basic",
+          "role": "task_execution",
+          "domain": "hotels",
+          "operation_id": "hotelBooking",
+          "method": "GET",
+          "path": "/bookhotelroom",
+          "inputs": ["name","phone","checkin_date","checkout_date","room_type","pricerange","special_requests","stars","hotel_type"],
+          "outputs": ["hotel_booking_confirmation"],
+          "preconditions": ["travel_dates_known","accommodation_preferences_known"],
+          "postconditions": ["hotel_booking_created","accommodation_reserved"],
+          "semantic_profile": {
+            "description": "Basic hotel reservation capability with standard booking parameters and limited personalization."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "hotel_mcp_5004_search",
+      "domain": "hotels",
+      "base_url": "http://127.0.0.1:5004",
+      "tags": ["petfriendly","free cancelation","free-cancelation"],
+      "semantic_profile": {
+        "description": "Hotel provider supporting search and booking with flexible policies such as pet access and free cancellation."
+      },
+      "capabilities": [
+        {
+          "capability_id": "hotels.find_hotels.standard",
+          "role": "information_retrieval",
+          "domain": "hotels",
+          "operation_id": "findHotels",
+          "method": "GET",
+          "path": "/findhotels",
+          "inputs": ["location","checkin_date","checkout_date","pricerange","room_type","stars","hotel_type"],
+          "outputs": ["hotel_list"],
+          "preconditions": ["destination_known","travel_dates_known"],
+          "postconditions": ["hotel_options_available","accommodation_options_available"],
+          "semantic_profile": {
+            "description": "Hotel search capability returning available options filtered by location, dates, price and accommodation type."
+          }
+        },
+        {
+          "capability_id": "hotels.book_hotel_room.standard",
+          "role": "task_execution",
+          "domain": "hotels",
+          "operation_id": "hotelBooking",
+          "method": "GET",
+          "path": "/bookhotelroom",
+          "inputs": ["name","phone","email","checkin_date","checkout_date","room_type","number_of_guests","payment_method","special_requests","stars","hotel_type"],
+          "outputs": ["hotel_booking_confirmation"],
+          "preconditions": ["travel_dates_known","accommodation_preferences_known"],
+          "postconditions": ["hotel_booking_created","accommodation_reserved"],
+          "semantic_profile": {
+            "description": "Standard hotel booking capability with extended user information and payment support."
+          }
+        }
+      ]
+    },
+
+    {
+      "server_id": "hotel_mcp_5005_advanced",
+      "domain": "hotels",
+      "base_url": "http://127.0.0.1:5005",
+      "tags": ["late checkout"],
+      "semantic_profile": {
+        "description": "Advanced hotel provider supporting extended preferences such as amenities, accessibility needs and late checkout."
+      },
+      "capabilities": [
+        {
+          "capability_id": "hotels.find_hotels.advanced",
+          "role": "information_retrieval",
+          "domain": "hotels",
+          "operation_id": "advancedFindHotels",
+          "method": "GET",
+          "path": "/findhotels",
+          "inputs": ["location","checkin_date","checkout_date","pricerange","amenities","accessibility_needs","stars","hotel_type"],
+          "outputs": ["hotel_list"],
+          "preconditions": ["destination_known","travel_dates_known"],
+          "postconditions": ["hotel_options_available","accommodation_options_available"],
+          "semantic_profile": {
+            "description": "Advanced hotel search capability supporting filtering by amenities and accessibility requirements."
+          }
+        },
+        {
+          "capability_id": "hotels.book_hotel_room.advanced",
+          "role": "task_execution",
+          "domain": "hotels",
+          "operation_id": "advancedHotelBooking",
+          "method": "GET",
+          "path": "/bookhotelroom",
+          "inputs": ["name","phone","checkin_date","checkout_date","room_type","room_view","amenities","accessibility_needs","stars","hotel_type"],
+          "outputs": ["hotel_booking_confirmation"],
+          "preconditions": ["travel_dates_known","accommodation_preferences_known"],
+          "postconditions": ["hotel_booking_created","accommodation_reserved"],
+          "semantic_profile": {
+            "description": "Advanced hotel booking capability supporting room customization and accessibility preferences."
+          }
+        }
+      ]
+    }
+  ]
+}

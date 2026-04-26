@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "task_id": "hotels.find_hotels",
+      "intent": "findhotels",
+      "domain": "hotels",
+      "inputs": [
+        "location",
+        "checkin_date",
+        "checkout_date"
+      ],
+      "outputs": [
+        "hotel_list"
+      ],
+      "preconditions": [
+        "destination_known",
+        "travel_dates_known"
+      ],
+      "postconditions": [
+        "hotel_options_available"
+      ],
+      "depends_on": [],
+      "capabilities": [
+        "hotels.find_hotels.standard",
+        "hotels.find_hotels.advanced"
+      ]
+    },
+    {
+      "task_id": "hotels.book_hotel_room",
+      "intent": "bookhotelroom",
+      "domain": "hotels",
+      "inputs": [
+        "name",
+        "phone",
+        "checkin_date",
+        "checkout_date",
+        "room_type"
+      ],
+      "outputs": [
+        "hotel_booking_confirmation"
+      ],
+      "preconditions": [
+        "travel_dates_known",
+        "accommodation_preferences_known",
+        "hotel_options_available"
+      ],
+      "postconditions": [
+        "hotel_booking_created"
+      ],
+      "depends_on": [
+        "hotels.find_hotels"
+      ],
+      "capabilities": [
+        "hotels.book_hotel_room.basic",
+        "hotels.book_hotel_room.standard",
+        "hotels.book_hotel_room.advanced"
+      ]
+    }
+  ]
+}

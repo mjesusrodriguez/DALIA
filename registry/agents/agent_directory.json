@@ -1,0 +1,59 @@
+{
+  "agents": [
+    {
+      "agent_id": "RestaurantAgent",
+      "role": "task_executor",
+      "domains": [
+        "restaurants"
+      ],
+      "mcp_servers": [
+        "restaurant_mcp_5001",
+        "restaurant_mcp_5002",
+        "restaurant_mcp_5003"
+      ],
+      "executable_capabilities": [
+        "restaurants.book_restaurant.5001",
+        "restaurants.book_restaurant.5002",
+        "restaurants.book_restaurant.5003",
+        "restaurants.restaurant_information.5002",
+        "restaurants.order_food.5001"
+      ]
+    },
+    {
+      "agent_id": "HotelAgent",
+      "role": "task_executor",
+      "domains": [
+        "hotels"
+      ],
+      "mcp_servers": [
+        "hotel_mcp_5004_basic",
+        "hotel_mcp_5004_search",
+        "hotel_mcp_5005_advanced"
+      ],
+      "executable_capabilities": [
+        "hotels.find_hotels.standard",
+        "hotels.find_hotels.advanced",
+        "hotels.book_hotel_room.basic",
+        "hotels.book_hotel_room.standard",
+        "hotels.book_hotel_room.advanced"
+      ]
+    },
+    {
+      "agent_id": "AttractionAgent",
+      "role": "task_executor",
+      "domains": [
+        "attractions"
+      ],
+      "mcp_servers": [
+        "attraction_mcp_5021_museum",
+        "attraction_mcp_5022_boat",
+        "attraction_mcp_5023_free_tour"
+      ],
+      "executable_capabilities": [
+        "attractions.book_museum_tickets",
+        "attractions.book_boat_tour",
+        "attractions.book_free_tour"
+      ]
+    }
+  ]
+}
